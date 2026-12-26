@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratory Task Tracker</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
+    form, li { display: flex; gap: .5rem; }
+    input { flex: 1; min-width: 0; }
+    input, button, select { font: inherit; padding: .5rem .7rem; }
+    #error { color: #d32f2f; min-height: 1.4em; margin: .3rem 0 1rem; }
+    ul { list-style: none; padding: 0; }
+    li { align-items: center; padding: .6rem 0; border-bottom: 1px solid #8886; }
+    li span { flex: 1; overflow-wrap: anywhere; }
+    li.completed span { text-decoration: line-through; opacity: .6; }
+    li[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Laboratory task tracker</h1>
+
+  <form id="task-form" novalidate>
+    <input id="task-input" type="text" placeholder="Enter a task" aria-label="Task title" aria-describedby="error">
+    <button type="submit">Add Task</button>
+  </form>
+  <p id="error" role="alert"></p>
+
+  <label for="filter">Show:</label>
+  <select id="filter">
+    <option value="all">All</option>
+    <option value="pending">Pending</option>
+    <option value="completed">Completed</option>
+  </select>
+
+  <ul id="task-list"></ul>
+
+  <script src="app.js"></script>
+</body>
+</html>
